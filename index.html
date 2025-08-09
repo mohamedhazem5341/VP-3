@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="/main.js"></script>
+    <title>Classic Meme Tool</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Meme Caption Tool — Reset Modal & History</h1>
+      <div class="layout">
+        <!-- left: controls -->
+        <div class="panel controls" aria-label="Controls">
+          <div class="group">
+            <div
+              id="dropzone"
+              class="drop"
+              tabindex="0"
+              aria-label="Upload image dropzone"
+            >
+              <div>
+                <div style="font-weight: 600">
+                  Drop image here or click to upload
+                </div>
+                <div class="muted" style="margin-top: 6px">
+                  PNG, JPG — max client-side size ~20MB
+                </div>
+              </div>
+            </div>
+            <input
+              id="file-input"
+              type="file"
+              accept="image/*"
+              style="display: none"
+            />
+          </div>
+
+          <div class="group">
+            <div class="row">
+              <label>Top text</label
+              ><input
+                id="top-text"
+                type="text"
+                placeholder="TOP TEXT"
+                maxlength="140"
+              />
+            </div>
+            <div class="row">
+              <label>Bottom text</label
+              ><input
+                id="bottom-text"
+                type="text"
+                placeholder="BOTTOM TEXT"
+                maxlength="140"
+              />
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="row">
+              <label>Font family</label>
+              <select id="font-family">
+                <option value="Impact, Arial Black, sans-serif">Impact</option>
+                <option value="Arial, Helvetica, sans-serif">Arial</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="Verdana, sans-serif">Verdana</option>
+              </select>
+            </div>
+            <div class="row">
+              <label>Font size</label
+              ><input
+                id="font-size"
+                type="range"
+                min="18"
+                max="140"
+                value="48"
+              />
+              <div class="label-inline" id="font-size-val">48px</div>
+            </div>
+            <div class="row">
+              <label>Color</label
+              ><input id="font-color" type="color" value="#ffffff" /><label
+                style="min-width: 60px"
+                >Outline</label
+              ><input id="stroke-color" type="color" value="#000000" />
+              <div class="label-inline">W</div>
+              <input
+                id="stroke-width"
+                type="range"
+                min="0"
+                max="10"
+                value="3"
+                style="width: 90px"
+              />
+            </div>
+            <div class="row">
+              <label>Align</label
+              ><select id="text-align">
+                <option value="center">Center</option>
+                <option value="left">Left</option>
+                <option value="right">Right</option></select
+              ><label style="min-width: 60px">Shadow</label
+              ><input id="text-shadow" type="checkbox" checked />
+            </div>
+
+            <div class="row">
+              <label>Top Y</label
+              ><input id="top-y" type="range" min="0" max="50" value="6" />
+              <div class="label-inline" id="top-y-val">6%</div>
+            </div>
+            <div class="row">
+              <label>Bottom Y</label
+              ><input id="bottom-y" type="range" min="0" max="50" value="6" />
+              <div class="label-inline" id="bottom-y-val">6%</div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="flex">
+              <button id="download" class="small">Download PNG</button>
+              <button id="reset" class="small" style="background: #334155">
+                Reset
+              </button>
+              <button id="fit" class="small" style="background: #1f2937">
+                Fit to image
+              </button>
+            </div>
+            <div class="muted">
+              When you download, the meme will be saved to History
+              (localStorage). Max history length: 8.
+            </div>
+          </div>
+
+          <div class="group history" aria-live="polite">
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
+              <div style="font-weight: 600">Meme History</div>
+              <button
+                id="clear-history"
+                class="small"
+                style="background: #334155"
+              >
+                Clear
+              </button>
+            </div>
+            <div id="history-list" class="history-list" role="list"></div>
+            <div id="history-empty" class="empty" style="display: none">
+              No memes yet — create and download one!
+            </div>
+          </div>
+        </div>
+
+        <!-- right: preview -->
+        <div class="panel preview" aria-label="Preview">
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas
+              id="meme-canvas"
+              width="800"
+              height="450"
+              role="img"
+              aria-label="Meme preview"
+            ></canvas>
+          </div>
+          <div class="actions">
+            <div class="muted">
+              Preview is client-only. Image never leaves your browser unless you
+              share it.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        Built with ❤️ by 
+        <strong><a href="https://github.com/mohamedhazem5341" target="_blank">Mohamed Hazem</a></strong>
+      </footer>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal-back" class="modal-backdrop" aria-hidden="true">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <div id="modal-title" style="font-weight: 700">Reset confirmation</div>
+        <div class="muted" style="margin-top: 8px">
+          Are you sure you want to clear the current image and settings? This
+          cannot be undone.
+        </div>
+        <div class="modal-buttons">
+          <button id="modal-cancel" class="btn-cancel small">Cancel</button>
+          <button id="modal-reset" class="btn-danger small">Reset</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
